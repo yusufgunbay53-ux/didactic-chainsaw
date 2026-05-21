@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 function App() {
   const [tasks, setTasks] = useState([])
   const [newTask, setNewTask] = useState('')
 
   useEffect(() => {
-    fetch('http://localhost:5000/tasks')
+    fetch(`${API_URL}/tasks`)
       .then(res => res.json())
       .then(data => setTasks(data))
       .catch(err => console.error('Error fetching tasks:', err))
@@ -16,7 +18,7 @@ function App() {
     e.preventDefault()
     if (!newTask.trim()) return
 
-    fetch('http://localhost:5000/tasks', {
+    fetch(`${API_URL}/tasks`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: newTask })
